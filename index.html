@@ -129,6 +129,15 @@ section{padding:56px 0 8px}
 .prep-item h4{font-size:15px;margin:8px 0 4px;padding-right:26px}
 .prep-desc{font-size:13px;color:var(--muted)}
 .prep-use{font-size:12.5px;color:var(--aqua);margin-top:6px}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.pay-card{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pay-rank{flex:none;font-size:11.5px;font-weight:800;color:var(--amber);border:1px solid rgba(255,180,84,.4);border-radius:99px;padding:2px 9px;height:max-content}
+.pay-main h5{font-size:14.5px}
+.pay-how{font-size:12.5px;color:var(--muted);margin-top:2px}
+.pay-rate{font-size:13px;color:var(--aqua);font-weight:700;margin-top:4px}
+.pay-must{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pay-tip{font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){.pay-grid{grid-template-columns:1fr}}
 .prep-status{font-size:11.5px;font-weight:800;color:var(--aqua);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
 .prep-status.wait{color:var(--amber)}
 .prep-item.done h4{text-decoration:line-through;opacity:.55}
@@ -222,7 +231,7 @@ section{padding:40px 0 6px}
 <a class="mb gmap" href="https://maps.google.com?q=Busan+station+City+Hotel,+294+Jungang-daero,+Dong-gu,+Busan,+%E5%8D%97%E9%9F%93&amp;ftid=0x3568ebdb45882bcb:0x1bf96db91fdb2da&amp;entry=gps" target="_blank" rel="noopener">Google 地圖 ↗</a></div></div>
 <div class="panel"><h3>👥 同行</h3>
 <p class="trav">CHIH WEI CHEN、PO HAO CHEN、HAI LIN</p>
-<p class="hotel-line">聯絡人：Chih Wei Chen｜+886 0972-576-616｜<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dbacb2b7b7acb2b7b7acbeb7b79bbcb6bab2b7f5b8b4b6">[email&#160;protected]</a></p></div>
+<p class="hotel-line">聯絡人：Chih Wei Chen｜+886 0972-576-616｜<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a4d3cdc8c8d3cdc8c8d3c1c8c8e4c3c9c5cdc88ac7cbc9">[email&#160;protected]</a></p></div>
 </div></section>
 <section id="prep"><div class="sec-head"><h2>行前準備</h2>
 <p>出發前把這排勾完，右上的 <b id="prep-count">0/7</b> 會告訴你還缺什麼。</p></div>
@@ -269,6 +278,23 @@ section{padding:40px 0 6px}
 <p class="prep-desc">西面是 1、2 號線交會點，往海雲台、南浦洞、機場都順</p>
 <p class="prep-use">這次住宿已定，作為日後規劃原則</p>
 </article></div></section>
+<details class="fold pay-fold" id="pay"><summary>💳 支付攻略｜四張卡誰刷什麼＋出發前登錄清單（展開）</summary>
+<div class="fold-body">
+<div class="pay-grid"><div class="pay-card"><div class="pay-rank">主力</div>
+<div class="pay-main"><h5>國泰 CUBE 卡</h5><p class="pay-how">實體刷卡（餐廳／百貨／醫美大額）</p>
+<p class="pay-rate">海外 3% 無上限（實賸約 1.5%，已扣 1.5% 海外手續費）</p><p class="pay-must">✅ App 權益切「趣旅遊」——不切只有 0.3%，切了整趟維持即可</p></div></div><div class="pay-card"><div class="pay-rank">主力</div>
+<div class="pay-main"><h5>台新 Richart 卡</h5><p class="pay-how">實體刷卡（與 CUBE 輪流刷）</p>
+<p class="pay-rate">權益切「玩旅刷」：海外最高 3.3% 無上限</p><p class="pay-must">✅ Richart Life App 先切「玩旅刷」；外幣帳戶留 500 美元＋領券可升 6%（上限 200 點）</p></div></div><div class="pay-card"><div class="pay-rank">指定店家 25%</div>
+<div class="pay-main"><h5>LINE Pay 綁中信鼎極卡（Visa 無限卡）</h5><p class="pay-how">指定「吃喝補給」店家：CU／7-11／emart24／A-REX 等＋指定旅遊購物店（百貨／美妝／免稅）最高 8%</p>
+<p class="pay-rate">指定店最高 25% LINE Points：基礎 5%＋Visa 加碼 10%＋中信卡 10%（JCB 極緻卡少一層＝15%）；非指定店回落卡片 2.8%（登錄後最高 5%）——檔期 2026/10/1–12/31，1 月待新公告</p><p class="pay-must">✅ 出發前：中信 App 搶季登錄＋LINE Pay App 勾行銷同意、進「遊韓專區」領券；當地：開定位讓付款碼自動切韓國版；加碼層額滿極快，刷前看 App 公告，額滿就改掏 uniopen 卡實體刷 11%</p></div></div><div class="pay-card"><div class="pay-rank">QR 支付</div>
+<div class="pay-main"><h5>台灣 Pay／TWQR</h5><p class="pay-how">四大超商、大創、免稅店（Paybooc 店家）</p>
+<p class="pay-rate">2026 全年多為 20% 現金回饋場＋免海外手續費（依各季活動公告，上限約 2,000 元）</p><p class="pay-must">✅ App 內事先登錄韓國消費活動；12/31 前的消費吃 20% 場，1/1 之後回台確認 Q1 公告</p></div></div><div class="pay-card"><div class="pay-rank">備胎</div>
+<div class="pay-main"><h5>全支付（綁國泰帳戶）</h5><p class="pay-how">Zero Pay／HIVEX 標誌小店</p>
+<p class="pay-rate">筆筆 3.5% 無上限，滿千活動期可再加碼</p><p class="pay-must">✅ 只能綁銀行帳戶不能綁卡；App 內登錄旅遊活動</p></div></div><div class="pay-card"><div class="pay-rank">第 1 順位</div>
+<div class="pay-main"><h5>中信 uniopen 聯名卡</h5><p class="pay-how">全韓國實體商店（餐廳／百貨／醫美都吃）</p>
+<p class="pay-rate">海外實體最高 11% OP：3% 無上限＋8% 加碼（每月 500 點封頂，約刷 NT$6,250 後回落 3%）——檔期 2026/9/1–12/31，1/1 起待 Q1 公告</p><p class="pay-must">✅ 中信 App 先連結 uniopen 會員（沒連結點數不入帳）；一律選 KRW 結帳拒 DCC；線上購物不吃加碼</p></div></div></div>
+<p class="pay-tip">現金仍是必備：湯飯老店、傳統市場、부산站國밥골목刷卡覆蓋率低，每人備 10–15 萬韓元。活動期限以各 App 最新公告為準——台灣 Pay 季度活動與 LINE Pay 領券，出發前一週回來確認一次。</p>
+</div></details>
 <div class="daynav"><a href="#d1">D1 抵達</a><a href="#d2">D2 跨年</a><a href="#d3">D3 中區</a><a href="#d4">D4 海雲台</a><a href="#d5">D5 回程</a></div>
 <section class="day" id="d1">
 <div class="day-head"><span class="day-no">D1</span>
