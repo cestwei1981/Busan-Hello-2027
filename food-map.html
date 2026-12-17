@@ -7,7 +7,22 @@ header{padding:18px 20px 6px}h1{margin:0;font-size:26px}h1 span{color:#0abab5}.s
 .filters button.on{background:#0abab5;color:#062a29;border-color:#0abab5;font-weight:700}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 #wrap{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;padding:0 20px 24px;align-items:start}
-@media(max-width:820px){#wrap{grid-template-columns:1fr}}
+@media(max-width:820px){
+ header{padding:12px 16px 2px}h1{font-size:22px}.sub{font-size:12px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding:10px 16px;-webkit-overflow-scrolling:touch}
+ .filters button{flex:none;padding:8px 14px}
+ #wrap{grid-template-columns:1fr;gap:12px;padding:0 16px 20px}
+ #wrap>div:first-child{display:contents}
+ #mapbox{order:1}
+ #card{order:2;position:static}
+ #card img,.noimg{height:180px}
+ #card .body{padding:12px 16px 16px}
+ #card h2{font-size:19px}
+ a.naver{display:block;text-align:center;margin-top:14px;padding:14px 16px;font-size:16px;border-radius:12px}
+ #list{order:3;margin-top:2px}
+ #list button{padding:13px 14px}
+ .note{padding:0 16px 24px}
+}
 #mapbox{background:linear-gradient(160deg,#17303c,#10222b);border:1px solid #2b4754;border-radius:18px;overflow:hidden}
 #map{width:100%;height:auto;display:block}
 .pin{cursor:pointer}.pin circle{stroke:#fff;stroke-width:2}.pin circle[fill="#0f1b22"]{stroke-width:3}.pin text{fill:#fff;font-size:11px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
@@ -58,7 +73,7 @@ function visible(){return SHOPS.map((s,i)=>[s,i]).filter(([s])=>(filter==="全�
 function renderPins(){
  $("pins").innerHTML=visible().map(([s,i])=>`<g class="pin ${i===sel?'sel':''}" onclick="select(${i})">
   <circle cx="${X(s.lng)}" cy="${Y(s.lat)}" r="${s.kind==="備選"?7:11}" fill="${s.kind==="備選"?"#0f1b22":s.color}" stroke="${s.color}"/>${(s.kind==="主行程"||i===sel)?`<text x="${X(s.lng)+15}" y="${Y(s.lat)+4}">${s.zh}</text>`:""}</g>`).join("");
- $("list").innerHTML=visible().map(([s,i])=>`<button class="${i===sel?'sel':''}" onclick="select(${i})">
+ $("list").innerHTML=visible().map(([s,i])=>`<button class="${i===sel?'sel':''}" onclick="select(${i},true)">
   <span class="dot" style="background:${s.color}"></span>${s.kind==="備選"?"備選":s.day}｜${s.zh}・${s.dish}</button>`).join("");
 }
 function renderCard(){
@@ -76,12 +91,15 @@ function drawLeader(){
  const wr=wrap.getBoundingClientRect(),pr=pin.getBoundingClientRect(),cr=card.getBoundingClientRect();
  svg.setAttribute("viewBox",`0 0 ${wr.width} ${wr.height}`);
  const x1=pr.left+pr.width/2-wr.left,y1=pr.top+pr.height/2-wr.top;
- const x2=cr.left-wr.left,y2=cr.top+70-wr.top,mx=(x1+x2)/2;
+ const below=cr.top>pr.bottom;
+ const x2=below?cr.left+cr.width/2-wr.left:cr.left-wr.left;
+ const y2=below?cr.top-wr.top:cr.top+70-wr.top,mx=(x1+x2)/2;
  const s=SHOPS[sel];
  svg.innerHTML=`<polyline points="${x1},${y1} ${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${s.color}" stroke-width="3" stroke-dasharray="7 5"/>
  <circle cx="${x1}" cy="${y1}" r="5" fill="${s.color}"/><circle cx="${x2}" cy="${y2}" r="5" fill="${s.color}"/>`;
 }
-function select(i){sel=i;renderPins();renderCard();requestAnimationFrame(drawLeader)}
+function select(i,fromList){sel=i;renderPins();renderCard();requestAnimationFrame(drawLeader);
+ if(fromList&&innerWidth<=820)$("mapbox").scrollIntoView({behavior:"smooth",block:"start"})}
 function setKind(k){kind=k;const v=visible();if(v.length&&!v.some(([,i])=>i===sel))sel=v[0][1];renderFilters();renderPins();renderCard();requestAnimationFrame(drawLeader)}
 function setFilter(a){filter=a;const v=visible();if(v.length&&!v.some(([,i])=>i===sel))sel=v[0][1];renderFilters();renderPins();renderCard();requestAnimationFrame(drawLeader)}
 renderFilters();renderPins();renderCard();requestAnimationFrame(drawLeader);
