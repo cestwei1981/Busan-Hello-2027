@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>釜山美食地圖 D1–D5</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f1b22;color:#f2efe8}
+header{padding:18px 20px 6px}h1{margin:0;font-size:26px}h1 span{color:#0abab5}.sub{color:#a8b6bc;font-size:13px;margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px}
+.filters button{border:1px solid #35505c;background:#16262f;color:#f2efe8;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.filters button.on{background:#0abab5;color:#062a29;border-color:#0abab5;font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#wrap{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;padding:0 20px 24px;align-items:start}
+@media(max-width:820px){#wrap{grid-template-columns:1fr}}
+#mapbox{background:linear-gradient(160deg,#17303c,#10222b);border:1px solid #2b4754;border-radius:18px;overflow:hidden}
+#map{width:100%;height:auto;display:block}
+.pin{cursor:pointer}.pin circle{stroke:#fff;stroke-width:2}.pin circle[fill="#0f1b22"]{stroke-width:3}.pin text{fill:#fff;font-size:11px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
+.pin.sel circle{stroke:#0abab5;stroke-width:4}
+.arealabel{fill:#9fd8d4;font-size:13px;font-weight:700;opacity:.85}
+#leader{position:absolute;inset:0;pointer-events:none;z-index:5}
+#card{background:#16262f;border:1px solid #2b4754;border-radius:18px;overflow:hidden;position:sticky;top:12px}
+#card img{width:100%;height:240px;object-fit:cover;display:block}
+.noimg{height:240px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;text-align:center;padding:20px}
+#card .body{padding:16px 18px}#card h2{margin:0 0 2px;font-size:21px}.ko{color:#9fd8d4;font-size:14px}
+.meta{margin-top:10px;line-height:1.9;font-size:15px}.tag{display:inline-block;border-radius:6px;padding:1px 8px;color:#fff;font-size:12px;font-weight:700}
+a.naver{display:inline-block;margin-top:12px;background:#03c75a;color:#fff;text-decoration:none;padding:9px 16px;border-radius:10px;font-weight:700}
+#list{display:grid;gap:8px;margin-top:14px}
+#list button{text-align:left;background:#16262f;border:1px solid #2b4754;color:#f2efe8;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:15px}
+#list button.sel{border-color:#0abab5}
+.note{padding:0 20px 28px;color:#8fa3ab;font-size:12.5px;line-height:1.8}
+</style></head><body>
+<header><h1>釜山美食地圖 <span>D1–D5＋備選</span></h1><div class="sub">實心大圓點＝主行程，空心小圓點＝每區備選（每區上限10家）。點圓點或下方店名，標示線會連到該店照片卡。示意地圖（依經緯度投影），導航請點 Naver 連結。</div></header>
+<div class="filters" id="filters"></div>
+<div id="wrap">
+ <div>
+  <div id="mapbox"><svg id="map" viewBox="0 0 800 560" role="img" aria-label="釜山美食示意地圖">
+   <path d="M0,430 Q180,400 300,430 T560,400 Q700,380 800,420 L800,560 L0,560 Z" fill="#0d3a4a"/>
+   <text x="640" y="520" fill="#5fa8bd" font-size="15">釜山外海</text>
+   <text x="70" y="90" class="arealabel">田浦／西面</text><text x="150" y="330" class="arealabel">南浦／札嘎其</text>
+   <text x="230" y="270" class="arealabel">釜山站</text><text x="470" y="300" class="arealabel">廣安里</text>
+   <text x="620" y="180" class="arealabel">海雲台／青沙浦</text><text x="300" y="470" class="arealabel">影島</text>
+   <g id="pins"></g></svg></div>
+  <div id="list"></div>
+ </div>
+ <div id="card"></div>
+ <svg id="leader"></svg>
+</div>
+<p class="note">座標說明：密陽血腸豬肉湯飯、李朝雪濃湯、Franklin Coffee、八道炸雞、札嘎其市場、富平罐頭市場為查到的店家位置；備選店與其餘標「約略位置」者為該區中心附近散開標示，實際店址請以 Naver 地圖搜尋結果為準。照片為網路公開圖片，僅供行前參考。</p>
+<script>
+const SHOPS=[{"zh": "密陽血腸豬肉湯飯 釜山站店", "ko": "밀양순대돼지국밥 부산역점", "dish": "豬肉湯飯", "day": "D1 12/30 深夜", "area": "釜山站區", "lat": 35.1256, "lng": 129.0464, "approx": false, "img": "https://img.seoul.co.kr/img/upload/2024/11/29/SSC_20241129000640_O2.jpg.webp", "kind": "主行程", "color": "#e4572e"}, {"zh": "濟州家 釜山站直營店", "ko": "제주가 부산역직영점", "dish": "鮑魚粥", "day": "D3 1/1 早餐", "area": "釜山站區", "lat": 35.114, "lng": 129.04, "approx": true, "img": "https://cdn.udanax.org/place/thumnails/1537046.webp", "kind": "主行程", "color": "#e4572e"}, {"zh": "李朝雪濃湯", "ko": "이조설렁탕", "dish": "雪濃湯", "day": "D4 1/2 早餐", "area": "釜山站區", "lat": 35.117, "lng": 129.0418, "approx": false, "img": "https://t1.daumcdn.net/cfile/tistory/177F1D374F7130931B", "kind": "主行程", "color": "#e4572e"}, {"zh": "Franklin Coffee Roasters", "ko": "프랭클린커피로스터스", "dish": "咖啡（只賣飲品）", "day": "D2 12/31 上午", "area": "田浦/西面區", "lat": 35.1529, "lng": 129.0683, "approx": false, "img": "https://passorder-static.passorder.site/store/ab4d3158-b1ca-4fbf-9b28-ef1d442177f3/main/0/1.jpg", "kind": "主行程", "color": "#7b5ea7"}, {"zh": "味贊王鹽烤肉", "ko": "맛찬들왕소금구이", "dish": "厚切豬五花", "day": "D2 12/31 午餐", "area": "田浦/西面區", "lat": 35.157, "lng": 129.059, "approx": true, "img": "https://blog.kakaocdn.net/dn/bAQVd0/btrogv4oOJq/g4R5Fg9BzX5CjGLuG5svJ1/img.jpg", "kind": "主行程", "color": "#7b5ea7"}, {"zh": "八道炸雞", "ko": "팔도통닭", "dish": "海景炸雞", "day": "D2 12/31 晚餐", "area": "廣安里區", "lat": 35.1506, "lng": 129.1159, "approx": false, "img": null, "kind": "主行程", "color": "#0abab5"}, {"zh": "札嘎其市場", "ko": "자갈치시장", "dish": "帝王蟹", "day": "D3 1/1 午餐", "area": "南浦/札嘎其區", "lat": 35.0974, "lng": 129.0314, "approx": false, "img": "https://www.andreev.org/engine/uploaded/images/2026/01/31SKOR26-1200x778.jpg", "kind": "主行程", "color": "#f2a007"}, {"zh": "Milg", "ko": "밀그", "dish": "愛草糕（外帶）", "day": "D3 1/1 下午", "area": "南浦/札嘎其區", "lat": 35.098, "lng": 129.031, "approx": true, "img": "https://milgarang.jalib.site/data/home/review/thumb/review_17531926750.png", "kind": "主行程", "color": "#f2a007"}, {"zh": "南浦洞烤排骨", "ko": "남포동갈비", "dish": "烤排骨", "day": "D3 1/1 晚餐", "area": "南浦/札嘎其區", "lat": 35.1, "lng": 129.029, "approx": true, "img": "https://blog.kakaocdn.net/dn/5zfeW/btsDTwmkZQs/IfUikn56ZRTpeNQV8fgwiK/img.png", "kind": "主行程", "color": "#f2a007"}, {"zh": "富平罐頭市場", "ko": "부평깡통시장", "dish": "市場小吃（逛逛）", "day": "D3 1/1 下午", "area": "南浦/札嘎其區", "lat": 35.1015, "lng": 129.0262, "approx": false, "img": "https://d15jkvm9y6e1os.cloudfront.net/Support/Notice/20250122161843177001.jpg", "kind": "主行程", "color": "#f2a007"}, {"zh": "老虎冰淇淋大福", "ko": "호랑이젤라떡", "dish": "冰淇淋大福", "day": "D4 1/2 下午", "area": "海雲台/青沙浦區", "lat": 35.1588, "lng": 129.1707, "approx": true, "img": "https://mblogthumb-phinf.pstatic.net/MjAyMzA1MzFfOTEg/MDAxNjg1NTMzOTYxMjk2.SLGk8MZyTsKaEM0L0FLACQk0lhUYWN6EeuKbtVyJNIgg.WqxIrLfH1FHKF8y0nZNFUGyB4U6M64vyux47iCvUGfkg.JPEG.mmm0199/IMG_2617.JPG?type=w2", "kind": "主行程", "color": "#2e86ab"}, {"zh": "Liberta", "ko": "리베르타", "dish": "麵包／甜筒拿鐵", "day": "D4 1/2 下午", "area": "海雲台/青沙浦區", "lat": 35.168, "lng": 129.192, "approx": true, "img": "https://cafeinbusan.co.kr/wp-content/uploads/2024/11/1029_1-340x340.jpg", "kind": "主行程", "color": "#2e86ab"}, {"zh": "巨代牛骨湯", "ko": "거대곰탕", "dish": "韓牛湯飯", "day": "D4 1/2 晚餐", "area": "海雲台/青沙浦區", "lat": 35.163, "lng": 129.16, "approx": true, "img": "https://travel.withzenis.com/wp-content/uploads/2026/09/img_2-70.jpg", "kind": "主行程", "color": "#2e86ab"}, {"zh": "第一豬肉湯飯", "ko": "제일돼지국밥", "dish": "豬肉湯飯", "day": "D5 1/3 早午餐", "area": "影島區", "lat": 35.091, "lng": 129.065, "approx": true, "img": "https://www.busannavi.net/wp-content/uploads/2019/11/7-2.jpg", "kind": "主行程", "color": "#5a9367"},{"zh": "草梁冷麵＋草梁市場", "ko": "초량밀면", "dish": "在地老店冷麵＋王餃子，市場有麵包、辣炒年糕、草莓麻糬", "day": "備選", "area": "釜山站區", "lat": 35.121, "lng": 129.038, "approx": true, "img": "https://koreatourinfo.com/wp-content/uploads/2026/02/img_1771335100_160-scaled.jpg", "color": "#e4572e", "kind": "備選"},{"zh": "釜田市場小吃三件套", "ko": "부전시장", "dish": "糯米糖餅、紅豆粥、紫菜包飯，西面站旁", "day": "備選", "area": "田浦/西面區", "lat": 35.161, "lng": 129.062, "approx": true, "img": "https://image.fnnews.com/resource/media/image/2023/01/20/202301201756569163_l.jpg", "color": "#7b5ea7", "kind": "備選"},{"zh": "章腸蝦鍋", "ko": "이낙에산다 서면직영점", "dish": "章魚＋牛腸＋蝦鍋，釜山代表菜（有牛腸）", "day": "備選", "area": "田浦/西面區", "lat": 35.154, "lng": 129.056, "approx": true, "img": "https://wimg.mk.co.kr/news/cms/202505/30/news-p.v1.20250530.d5a051d6eae647eaa4b398669b8cc077_P1.jpg", "color": "#7b5ea7", "kind": "備選"},{"zh": "83獬豸", "ko": "83해치 서면", "dish": "烤肉備案，Catch Table 線上抽號", "day": "備選", "area": "田浦/西面區", "lat": 35.156, "lng": 129.061, "approx": true, "img": "https://mamahuhu.blog/wp-content/uploads/2025/09/83-haechi-seomyeon-1140x856.webp", "color": "#7b5ea7", "kind": "備選"},{"zh": "Tenpercent Coffee", "ko": "텐퍼센트커피 서면", "dish": "釜山發跡連鎖，前10%咖啡豆，酪梨香蕉也好喝", "day": "備選", "area": "田浦/西面區", "lat": 35.151, "lng": 129.064, "approx": true, "img": "https://passorder-static.passorder.site/store/670ca8a9-8e40-404b-a837-afc72e699621/main/4/5.jpeg", "color": "#7b5ea7", "kind": "備選"},{"zh": "釜山宅烤肉", "ko": "부산댁 서면본점", "dish": "復古懷舊烤肉，店員烤好上桌，綜合豬拼＋烤泡菜", "day": "備選", "area": "田浦/西面區", "lat": 35.155, "lng": 129.058, "approx": true, "img": "https://pinrokimg.com/content/place-photos/ChIJaTVB5GXraDUROk5HSLICtFs/04_ef782c4d.jpg", "color": "#7b5ea7", "kind": "備選"},{"zh": "豬樹木愛", "ko": "돼지나무 사랑걸렸네 서면 본점", "dish": "海鷗肉（橫隔膜）是特色部位", "day": "備選", "area": "田浦/西面區", "lat": 35.158, "lng": 129.057, "approx": true, "img": "https://bloglab.kr/data/editor/202405/20240516165553_pnywaghr.jpg", "color": "#7b5ea7", "kind": "備選"},{"zh": "辛村銅盆", "ko": "신촌양푼이", "dish": "辣燉大章魚排骨鍋、海鮮煎餅", "day": "備選", "area": "田浦/西面區", "lat": 35.153, "lng": 129.06, "approx": true, "img": "https://d2zmqyh8caa94h.cloudfront.net/place_photos_new/ChIJe1QMOBvraDUR9__2s01MxDE/ChIJe1QMOBvraDUR9__2s01MxDE_1.jpg", "color": "#7b5ea7", "kind": "備選"},{"zh": "西面冷麵", "ko": "서면밀면", "dish": "在地老店，水冷麵微酸高湯解膩", "day": "備選", "area": "田浦/西面區", "lat": 35.159, "lng": 129.063, "approx": true, "img": "https://img.superchart.com/images/seomyeon-milmyeon-winter-evening-busan/seomyeon-milmyeon-winter-evening-busan-09-1p4p1-1200.webp", "color": "#7b5ea7", "kind": "備選"},{"zh": "水邊最高豬肉湯飯 西面店", "ko": "수변최고돼지국밥", "dish": "清淡豚骨系湯飯，西面暖胃選項", "day": "備選", "area": "田浦/西面區", "lat": 35.15, "lng": 129.055, "approx": true, "img": "https://media.triple.guide/triple-cms/c_limit,f_auto,h_2048,w_2048/b6d39306-ad36-46b9-9ba5-0029e486a1d8.jpeg", "color": "#7b5ea7", "kind": "備選"},{"zh": "嚴湧帛湯飯＆烤肉", "ko": "엄용백돼지국밥 해운대점", "dish": "湯飯＋烤肉複合店，맑은/진한兩系豬肉湯飯", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.162, "lng": 129.163, "approx": true, "img": "https://couplehuang.com/wp-content/uploads/2025/05/54380940712_5ea9e6ed55_c.jpg", "color": "#2e86ab", "kind": "備選"},{"zh": "海雲台伽倻冷麵", "ko": "해운대 가야밀면", "dish": "밀면名店，冰花肉湯配비빔麵", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.17, "lng": 129.175, "approx": true, "img": "https://itin-dev.wanderlogstatic.com/freeImageSmall/dG5KA2GAhBJ28vizU5U81v7Kycyi31Yf", "color": "#2e86ab", "kind": "備選"},{"zh": "冬柏蔘雞湯", "ko": "동백삼계탕 마린시티", "dish": "蔘雞湯專門店，冬夜補身首選", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.155, "lng": 129.145, "approx": true, "img": "https://t1.daumcdn.net/local/kakaomapPhoto/review/7a1dd0d27712b66676de464f6bf6442f9d3fddcb?original", "color": "#2e86ab", "kind": "備選"},{"zh": "1983黃金紅豆麵包", "ko": "1983황금단팥빵", "dish": "黃金米製紅豆麵包，外帶伴手禮首選", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.164, "lng": 129.168, "approx": true, "img": "https://contents.sixshop.com/thumbnails/uploadedFiles/78777/product/image_1784611344518_1000.jpg", "color": "#2e86ab", "kind": "備選"},{"zh": "SHINDO LAB聯名早午餐", "ko": "신도랩 브런치 해운대", "dish": "거대곰탕×신도랩早午餐，網評釜山數一數二", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.161, "lng": 129.158, "approx": true, "img": "https://img.zoomtrend.com/2022/12/06/337A0557.jpg", "color": "#2e86ab", "kind": "備選"},{"zh": "水邊最高豬肉湯飯 海雲台店", "ko": "수변최고돼지국밥 해운대점", "dish": "清淡豚骨系湯飯，暖胃選項", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.166, "lng": 129.166, "approx": true, "img": "https://rmrjnibxulbdixuqguwc.supabase.co/storage/v1/object/public/post-content/imported-naver/image-1787808390615-1787808390615-03cb2c74.jpg", "color": "#2e86ab", "kind": "備選"},{"zh": "味贊王鹽烤肉 海雲台店", "ko": "맛찬들왕소금구이 해운대점", "dish": "厚切豬五花＋蝦醬（分店）", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.1635, "lng": 129.161, "approx": true, "img": "https://mamahuhu.blog/wp-content/uploads/2025/01/matwang-haeundae-busan-building-1024x768.jpeg", "color": "#2e86ab", "kind": "備選"},{"zh": "OPS烘焙屋 海雲台店", "ko": "옵스 베이커리 해운대점", "dish": "釜山知名烘焙品牌，甜點/伴手禮", "day": "備選", "area": "海雲台/青沙浦區", "lat": 35.16, "lng": 129.165, "approx": true, "img": "https://andy17.com/food/busan-haeundae-ops-bakery-review/ops-haeundae-bakery-storefront_hu_6265f924eba1de64.webp", "color": "#2e86ab", "kind": "備選"},{"zh": "超必殺烤肉", "ko": "초필살돼지구이 광안직영점", "dish": "烤豬皮是招牌，需提早排隊登記", "day": "備選", "area": "廣安里區", "lat": 35.148, "lng": 129.112, "approx": true, "img": "https://reviewtoday.co.kr/skin/adblog/upload/file_attach/2025/07/14/1752461043_47962.png", "color": "#0abab5", "kind": "備選"},{"zh": "Momos Coffee", "ko": "모모스커피 영도", "dish": "世界冠軍咖啡師品牌，檸檬蛋糕與蛋塔", "day": "備選", "area": "影島區", "lat": 35.087, "lng": 129.07, "approx": true, "img": "https://img.worldcafemap.com/venues/3148231/d3cdd0f455ca8560.jpg", "color": "#5a9367", "kind": "備選"},{"zh": "P.ARK Cafe & Bakery", "ko": "피아크 영도", "dish": "大型港灣景觀咖啡廳，雨天也適合待久一點", "day": "備選", "area": "影島區", "lat": 35.083, "lng": 129.075, "approx": true, "img": "https://anise.tw/wp-content/uploads/2026/01/1768425527-2cc4130e34c243e3139aa58254391a4f.jpg", "color": "#5a9367", "kind": "備選"},{"zh": "日新名品韓牛", "ko": "일신명품한우", "dish": "高CP值韓牛、姨母幫烤一半，D3升級備選", "day": "備選", "area": "南浦/札嘎其區", "lat": 35.103, "lng": 129.033, "approx": true, "img": "https://kr.imboldn.com/wp-content/uploads/2026/07/image-10-1-800x450.jpg", "color": "#f2a007", "kind": "備選"},{"zh": "昇基堅果黑糖餅", "ko": "씨앗호떡", "dish": "BIFF廣場人氣黑糖餅", "day": "備選", "area": "南浦/札嘎其區", "lat": 35.099, "lng": 129.028, "approx": true, "img": "https://vic.imoneylog153.com/wp-content/uploads/2026/09/image-9.png", "color": "#f2a007", "kind": "備選"},{"zh": "味贊王鹽烤肉 富平店", "ko": "맛찬들왕소금구이 부평점", "dish": "厚切豬五花＋蝦醬（分店）", "day": "備選", "area": "南浦/札嘎其區", "lat": 35.102, "lng": 129.024, "approx": true, "img": "https://megapx-assets.dcard.tw/images/ebed9429-27e8-4431-8b27-bc9fd090daba/1280.webp", "color": "#f2a007", "kind": "備選"},{"zh": "密陽豬肉湯飯 富平店", "ko": "밀양순대돼지국밥 부평점", "dish": "蒜味濃、可加蝦醬與辣韭菜（分店）", "day": "備選", "area": "南浦/札嘎其區", "lat": 35.1, "lng": 129.025, "approx": true, "img": "https://pinrokimg.com/content/place/dev/20261024/thumb_6adbdb1a8e3bf.jpg", "color": "#f2a007", "kind": "備選"}];
+const AREAS=[...new Set(SHOPS.map(s=>s.area))];
+let filter="全部",kind="全部",sel=0;
+const lngMin=129.005,lngMax=129.215,latMin=35.075,latMax=35.185;
+const X=lng=>40+(lng-lngMin)/(lngMax-lngMin)*720, Y=lat=>520-(lat-latMin)/(latMax-latMin)*480;
+const $=id=>document.getElementById(id);
+function renderFilters(){
+ $("filters").innerHTML=["全部","主行程","備選"].map(k=>`<button class="${kind===k?'on':''}" onclick="setKind('${k}')">${k==="全部"?"主行程＋備選":k}</button>`).join("")+["全部",...AREAS].map(a=>{
+  const c=a==="全部"?"#ccc":SHOPS.find(s=>s.area===a).color;
+  return `<button class="${filter===a?'on':''}" onclick="setFilter('${a}')"><span class="dot" style="background:${c}"></span>${a}</button>`}).join("");
+}
+function visible(){return SHOPS.map((s,i)=>[s,i]).filter(([s])=>(filter==="全部"||s.area===filter)&&(kind==="全部"||s.kind===kind))}
+function renderPins(){
+ $("pins").innerHTML=visible().map(([s,i])=>`<g class="pin ${i===sel?'sel':''}" onclick="select(${i})">
+  <circle cx="${X(s.lng)}" cy="${Y(s.lat)}" r="${s.kind==="備選"?7:11}" fill="${s.kind==="備選"?"#0f1b22":s.color}" stroke="${s.color}"/>${(s.kind==="主行程"||i===sel)?`<text x="${X(s.lng)+15}" y="${Y(s.lat)+4}">${s.zh}</text>`:""}</g>`).join("");
+ $("list").innerHTML=visible().map(([s,i])=>`<button class="${i===sel?'sel':''}" onclick="select(${i})">
+  <span class="dot" style="background:${s.color}"></span>${s.kind==="備選"?"備選":s.day}｜${s.zh}・${s.dish}</button>`).join("");
+}
+function renderCard(){
+ const s=SHOPS[sel];
+ const img=s.img?`<img src="${s.img}" alt="${s.zh} 招牌美食／店面照片" onerror="this.outerHTML='<div class=noimg style=background:${s.color}>${s.zh}</div>'">`
+  :`<div class="noimg" style="background:${s.color}">${s.zh}<br><small>${s.ko}</small></div>`;
+ $("card").innerHTML=`${img}<div class="body"><h2>${s.zh}</h2><div class="ko">${s.ko}</div>
+ <div class="meta"><span class="tag" style="background:${s.color}">${s.area}</span><br>
+ 招牌／推薦：<b>${s.dish}</b><br>行程：${s.kind==="備選"?"每區備選推薦":s.day}${s.approx?"<br>位置：約略位置（區中心附近）":""}</div>
+ <a class="naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent(s.ko)}">在 Naver 地圖開啟 ↗</a></div>`;
+}
+function drawLeader(){
+ const wrap=$("wrap"),svg=$("leader"),pin=document.querySelector(".pin.sel circle"),card=$("card");
+ if(!pin){svg.innerHTML="";return}
+ const wr=wrap.getBoundingClientRect(),pr=pin.getBoundingClientRect(),cr=card.getBoundingClientRect();
+ svg.setAttribute("viewBox",`0 0 ${wr.width} ${wr.height}`);
+ const x1=pr.left+pr.width/2-wr.left,y1=pr.top+pr.height/2-wr.top;
+ const x2=cr.left-wr.left,y2=cr.top+70-wr.top,mx=(x1+x2)/2;
+ const s=SHOPS[sel];
+ svg.innerHTML=`<polyline points="${x1},${y1} ${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${s.color}" stroke-width="3" stroke-dasharray="7 5"/>
+ <circle cx="${x1}" cy="${y1}" r="5" fill="${s.color}"/><circle cx="${x2}" cy="${y2}" r="5" fill="${s.color}"/>`;
+}
+function select(i){sel=i;renderPins();renderCard();requestAnimationFrame(drawLeader)}
+function setKind(k){kind=k;const v=visible();if(v.length&&!v.some(([,i])=>i===sel))sel=v[0][1];renderFilters();renderPins();renderCard();requestAnimationFrame(drawLeader)}
+function setFilter(a){filter=a;const v=visible();if(v.length&&!v.some(([,i])=>i===sel))sel=v[0][1];renderFilters();renderPins();renderCard();requestAnimationFrame(drawLeader)}
+renderFilters();renderPins();renderCard();requestAnimationFrame(drawLeader);
+addEventListener("resize",drawLeader);
+</script></body></html>
